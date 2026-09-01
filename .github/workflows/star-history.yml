@@ -1,8 +1,6 @@
 name: Star History
 
 on:
-  schedule:
-    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -10,7 +8,7 @@ permissions:
 
 concurrency:
   group: star-history
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   update:
@@ -19,8 +17,8 @@ jobs:
       - uses: actions/checkout@v6
       - uses: narayann7/star-history-action@29310fc87122228fe128d811f14027be3ca99601
         with:
-          repos: AmberSahdev/Open-Interface
-          token: ${{ secrets.STAR_HISTORY_TOKEN }}
+          repos: Balerion107/Open-Interface
+          token: ${{ github.token }}
           output-dir: assets/star-history
           themes: light
           type: Date
